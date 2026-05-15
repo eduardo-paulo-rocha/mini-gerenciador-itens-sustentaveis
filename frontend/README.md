@@ -1,59 +1,138 @@
-# Frontend
+# 🖥️ Frontend — Mini-Gerenciador de Itens Sustentáveis
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.11.
+Single Page Application para cadastro e listagem de itens sustentáveis, desenvolvida com **Angular 21** e **Angular Material 3**.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🛠️ Tecnologias
 
-```bash
-ng serve
+| Tecnologia                    | Versão  |
+| ----------------------------- | ------- |
+| Angular                       | 21      |
+| Angular Material (Material 3) | 21      |
+| TypeScript                    | ~5.9    |
+| RxJS                          | ~7.8    |
+| Angular CLI                   | 21.2.11 |
+
+---
+
+## 📁 Estrutura
+
+```
+src/app/
+├── components/
+│   └── itens/
+│       ├── itens.component.ts       # Lógica do componente (formulário + tabela)
+│       ├── itens.component.html     # Template com formulário e tabela Material
+│       └── itens.component.scss     # Estilos do componente
+├── services/
+│   └── item.service.ts             # Serviço HTTP (GET e POST para /api/itens)
+├── models/
+│   └── item.model.ts               # Interface Item { id?, nome, quantidade, categoria }
+├── app-module.ts                    # Módulo raiz (Material, Forms, HttpClient)
+├── app.ts                           # Componente raiz
+├── app.html                         # Template raiz (<app-itens>)
+└── app.scss                         # Estilos raiz
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## ✨ Funcionalidades
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Formulário reativo** com validação inline (Angular Reactive Forms)
+  - `nome` — obrigatório, mínimo 2 caracteres
+  - `quantidade` — obrigatório, mínimo 1
+  - `categoria` — obrigatório, seleção via dropdown
+- **Categorias disponíveis:** Reciclável · Reutilizável · Orgânico · Eletrônico · Outro
+- **Tabela Material** que atualiza automaticamente após cada cadastro
+- **Chips** coloridos para exibição das categorias
+- **Estado vazio** com ícone quando não há itens cadastrados
+- **Loading** visual durante o salvamento
 
-```bash
-ng generate component component-name
+---
+
+## 🎨 Estilização
+
+- **Angular Material 3** com tema Azure (modo claro)
+- Fonte **Roboto** (300, 400, 500) via Google Fonts
+- **Material Icons** (eco, label, inventory, category, add_circle, list_alt, inbox)
+- Layout responsivo com flexbox e containers com `max-width`
+- Efeitos de hover nas linhas da tabela
+
+---
+
+## 🔌 Comunicação com o Backend
+
+O serviço `ItemService` realiza chamadas HTTP para a API REST:
+
+| Método | Endpoint     | Descrição             |
+| ------ | ------------ | --------------------- |
+| GET    | `/api/itens` | Lista todos os itens  |
+| POST   | `/api/itens` | Cadastra um novo item |
+
+### Proxy de Desenvolvimento
+
+O arquivo `proxy.conf.json` redireciona chamadas `/api/*` para o backend:
+
+```json
+{
+  "/api": {
+    "target": "http://localhost:8080",
+    "secure": false,
+    "changeOrigin": true
+  }
+}
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+> O backend deve estar rodando em `http://localhost:8080` antes de iniciar o frontend.
+
+---
+
+## 🚀 Como Executar
+
+### Pré-requisitos
+
+- **Node.js 20+** e **npm 10+**
+
+### Instalação e execução
 
 ```bash
-ng generate --help
+npm install
+npm start
 ```
 
-## Building
+A aplicação estará disponível em `http://localhost:4200`.
 
-To build the project run:
+### Scripts disponíveis
 
-```bash
-ng build
-```
+| Comando          | Descrição                                |
+| ---------------- | ---------------------------------------- |
+| `npm start`      | Servidor de desenvolvimento (porta 4200) |
+| `npm run build`  | Build de produção (`dist/`)              |
+| `npm run watch`  | Build em modo watch (desenvolvimento)    |
+| `npm test`       | Testes unitários com Vitest              |
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## 🧩 Módulos Angular Material Utilizados
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+`MatCardModule` · `MatFormFieldModule` · `MatInputModule` · `MatSelectModule` · `MatButtonModule` · `MatIconModule` · `MatTableModule` · `MatChipsModule`
 
-```bash
-ng test
-```
+---
 
-## Running end-to-end tests
+## 📐 Configuração
 
-For end-to-end (e2e) testing, run:
+| Arquivo            | Descrição                                    |
+| ------------------ | -------------------------------------------- |
+| `angular.json`     | Configuração do CLI, build e dev server      |
+| `proxy.conf.json`  | Proxy reverso para a API backend             |
+| `tsconfig.json`    | TypeScript strict mode, ES2022               |
+| `.prettierrc`      | Formatação (100 cols, single quotes, Angular parser) |
 
-```bash
-ng e2e
-```
+---
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## 📚 Recursos Adicionais
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [Angular CLI — Referência de Comandos](https://angular.dev/tools/cli)
+- [Angular Material — Componentes](https://material.angular.io/components)
+- [Reactive Forms — Guia](https://angular.dev/guide/forms/reactive-forms)
