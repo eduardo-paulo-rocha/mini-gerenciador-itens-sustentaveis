@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, FormGroupDirective, Validators } from '@angular/forms';
 import { ItemService } from '../../services/item.service';
 import { Item } from '../../models/item.model';
 
@@ -14,6 +14,8 @@ export class ItensComponent implements OnInit {
   itens: Item[] = [];
   colunas: string[] = ['id', 'nome', 'quantidade', 'categoria'];
   salvando = false;
+
+  @ViewChild(FormGroupDirective) private formDirective!: FormGroupDirective;
 
   categorias = ['Reciclável', 'Reutilizável', 'Orgânico', 'Eletrônico', 'Outro'];
 
@@ -39,7 +41,7 @@ export class ItensComponent implements OnInit {
     this.itemService.salvar(this.form.value as Item).subscribe({
       next: (novo) => {
         this.itens = [...this.itens, novo];
-        this.form.reset({ quantidade: 1 });
+        this.formDirective.resetForm({ quantidade: 1 });
         this.salvando = false;
       },
       error: () => (this.salvando = false)
