@@ -1,0 +1,94 @@
+<div class="page-container">
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>eco</mat-icon>
+        Cadastrar Item Sustentável
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="salvar()" class="form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nome</mat-label>
+          <input matInput formControlName="nome" placeholder="Ex: Garrafa de vidro" />
+          <mat-icon matSuffix>label</mat-icon>
+          <mat-error *ngIf="form.get('nome')?.hasError('required')">Nome é obrigatório</mat-error>
+          <mat-error *ngIf="form.get('nome')?.hasError('minlength')">Mínimo 2 caracteres</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Quantidade</mat-label>
+          <input matInput type="number" formControlName="quantidade" min="1" />
+          <mat-icon matSuffix>inventory</mat-icon>
+          <mat-error *ngIf="form.get('quantidade')?.hasError('required')">Quantidade é obrigatória</mat-error>
+          <mat-error *ngIf="form.get('quantidade')?.hasError('min')">Mínimo 1</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Categoria</mat-label>
+          <mat-select formControlName="categoria">
+            <mat-option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</mat-option>
+          </mat-select>
+          <mat-icon matSuffix>category</mat-icon>
+          <mat-error *ngIf="form.get('categoria')?.hasError('required')">Categoria é obrigatória</mat-error>
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="form.invalid || salvando"
+          class="submit-btn"
+        >
+          <mat-icon>add_circle</mat-icon>
+          {{ salvando ? 'Salvando...' : 'Cadastrar' }}
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="table-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>list_alt</mat-icon>
+        Itens Cadastrados
+      </mat-card-title>
+      <span class="badge">{{ itens.length }}</span>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div *ngIf="itens.length === 0" class="empty-state">
+        <mat-icon>inbox</mat-icon>
+        <p>Nenhum item cadastrado ainda.</p>
+      </div>
+
+      <table mat-table [dataSource]="itens" *ngIf="itens.length > 0" class="full-width">
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>#</th>
+          <td mat-cell *matCellDef="let item">{{ item.id }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="nome">
+          <th mat-header-cell *matHeaderCellDef>Nome</th>
+          <td mat-cell *matCellDef="let item">{{ item.nome }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="quantidade">
+          <th mat-header-cell *matHeaderCellDef>Quantidade</th>
+          <td mat-cell *matCellDef="let item">{{ item.quantidade }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="categoria">
+          <th mat-header-cell *matHeaderCellDef>Categoria</th>
+          <td mat-cell *matCellDef="let item">
+            <mat-chip highlighted color="primary">{{ item.categoria }}</mat-chip>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+        <tr mat-row *matRowDef="let row; columns: colunas" class="table-row"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</div>
